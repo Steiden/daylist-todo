@@ -250,9 +250,10 @@ export function TodoApp() {
               <p className="text-[11px] font-bold tracking-[0.16em] text-slate-400">ЛИЧНОЕ ПРОСТРАНСТВО</p>
               <p className="mt-1 text-xs text-slate-500">Ваши планы — в порядке</p>
             </div>
-            <div aria-label="Автосохранение включено" className="ml-auto flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1.5 shadow-sm shadow-slate-200/20" title="Автосохранение включено">
-              <span className="size-2 rounded-full bg-emerald-400" />
-              <span className="hidden whitespace-nowrap text-[11px] font-medium text-slate-500 min-[380px]:inline">Автосохранение включено</span>
+            <div className="ml-auto flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1.5 shadow-sm shadow-slate-200/20" title="Автосохранение включено">
+              <span aria-hidden="true" className="size-2 rounded-full bg-emerald-400" />
+              <span aria-hidden="true" className="hidden whitespace-nowrap text-[11px] font-medium text-slate-500 min-[380px]:inline">Автосохранение включено</span>
+              <span className="sr-only">Автосохранение включено</span>
             </div>
           </header>
 
