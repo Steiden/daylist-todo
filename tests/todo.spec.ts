@@ -132,3 +132,37 @@ test("handles a large list of 500 tasks without losing data", async ({ page }) =
 		)
 		.toBe(500);
 });
+
+
+test("keeps the layout usable without horizontal overflow at 320px", async ({ page }) => {
+  const longTaskTitle = "ДлинноеНазваниеЗадачиБезПробелов".repeat(4);
+
+  for (const width of [320, 360, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+
+    const documentWidth = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+
+    expect(documentWidth.content).toBeLessThanOrEqual(documentWidth.viewport);
+    expect(documentWidth.body).toBeLessThanOrEqual(documentWidth.viewport);
+
+    if (width === 320) {
+      await addTask(page, longTaskTitle);
+      await expect(page.getByText(longTaskTitle, { exact: true })).toBeVisible();
+
+      // Long unbroken titles must wrap instead of expanding the page width.
+      const afterAddingTask = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(afterAddingTask.content).toBeLessThanOrEqual(afterAddingTask.viewport);
+
+      // Compact mobile filter labels remain usable while their accessible names stay descriptive.
+      await page.getByRole("tab", { name: "Активные" }).click();
+      await expect(page.getByText(longTaskTitle, { exact: true })).toBeVisible();
+    }
+  }
+});
