@@ -143,7 +143,7 @@ export function TodoApp() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" data-app-ready={isReady}>
+    <div className="min-h-screen w-full min-w-[320px] overflow-x-clip bg-background" data-app-ready={isReady}>
       <a
         className="sr-only z-50 rounded-lg bg-white p-3 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         href="#main-content"
@@ -237,10 +237,10 @@ export function TodoApp() {
         </div>
       </aside>
 
-      <main className="min-h-screen lg:pl-[258px]" id="main-content">
-        <div className="mx-auto max-w-[1120px] px-5 pb-12 pt-5 sm:px-8 sm:pt-8 lg:px-12 lg:pt-10">
-          <header className="mb-9 flex items-center justify-between lg:mb-11">
-            <div className="flex items-center gap-3 lg:hidden">
+      <main className="min-h-screen min-w-0 lg:pl-[258px]" id="main-content">
+        <div className="mx-auto w-full min-w-0 max-w-[1120px] px-3.5 pb-10 pt-4 min-[380px]:px-4 sm:px-8 sm:pb-12 sm:pt-8 lg:px-12 lg:pt-10">
+          <header className="mb-7 flex min-w-0 items-center justify-between gap-3 sm:mb-9 lg:mb-11">
+            <div className="flex min-w-0 shrink-0 items-center gap-2 lg:hidden">
               <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-white">
                 <CheckCheck aria-hidden="true" className="size-5" />
               </div>
@@ -250,27 +250,27 @@ export function TodoApp() {
               <p className="text-[11px] font-bold tracking-[0.16em] text-slate-400">ЛИЧНОЕ ПРОСТРАНСТВО</p>
               <p className="mt-1 text-xs text-slate-500">Ваши планы — в порядке</p>
             </div>
-            <div className="ml-auto flex items-center gap-2 rounded-full border border-border bg-white px-3 py-2 shadow-sm shadow-slate-200/20">
+            <div aria-label="Автосохранение включено" className="ml-auto flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-2.5 py-1.5 shadow-sm shadow-slate-200/20" title="Автосохранение включено">
               <span className="size-2 rounded-full bg-emerald-400" />
-              <span className="text-[11px] font-medium text-slate-500">Автосохранение включено</span>
+              <span className="hidden whitespace-nowrap text-[11px] font-medium text-slate-500 min-[380px]:inline">Автосохранение включено</span>
             </div>
           </header>
 
           <section aria-labelledby="page-title">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
-                <Badge className="mb-4 border-0 bg-primary/[0.08] px-3 py-1.5 text-[10px] uppercase tracking-[0.12em]">
+                <Badge className="mb-3 max-w-full border-0 bg-primary/[0.08] px-2.5 py-1.5 text-[9px] uppercase tracking-[0.1em] min-[380px]:mb-4 sm:px-3 sm:text-[10px] sm:tracking-[0.12em]">
                   <Sparkles aria-hidden="true" className="size-3" />
                   Пространство для фокуса
                 </Badge>
-                <h1 className="text-[32px] font-bold tracking-[-0.055em] text-slate-900 sm:text-[38px]" id="page-title">
+                <h1 className="text-[28px] font-bold tracking-[-0.055em] text-slate-900 min-[380px]:text-[32px] sm:text-[38px]" id="page-title">
                   Мои задачи<span className="text-primary">.</span>
                 </h1>
                 <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
                   Соберите все важное в одном месте и двигайтесь к цели шаг за шагом.
                 </p>
               </div>
-              <div className="flex items-center gap-2 pb-1 text-xs text-slate-400">
+              <div className="hidden items-center gap-2 pb-1 text-xs text-slate-400 sm:flex">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-white text-primary shadow-sm ring-1 ring-border">
                   <ClipboardList aria-hidden="true" className="size-4" />
                 </span>
@@ -278,7 +278,7 @@ export function TodoApp() {
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+            <div className="mt-6 grid grid-cols-3 gap-2 min-[380px]:gap-2.5 sm:mt-8 sm:gap-4">
               <StatCard label="Всего задач" value={totalCount} icon="all" hint="В вашем списке" />
               <StatCard label="В процессе" value={activeCount} icon="active" hint="Еще предстоит" />
               <StatCard label="Выполнено" value={completedCount} icon="done" hint="Отличная работа" />
@@ -286,8 +286,8 @@ export function TodoApp() {
           </section>
 
           <section aria-labelledby="add-task-title" className="mt-8">
-            <Card className="overflow-hidden border-white shadow-[0_8px_32px_rgba(35,42,75,0.045)]">
-              <div className="flex items-center gap-3 border-b border-border/70 px-5 py-4 sm:px-6">
+            <Card className="min-w-0 overflow-hidden border-white shadow-[0_8px_32px_rgba(35,42,75,0.045)]">
+              <div className="flex min-w-0 items-center gap-2.5 border-b border-border/70 px-3.5 py-3.5 min-[380px]:gap-3 min-[380px]:px-5 min-[380px]:py-4 sm:px-6">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary/[0.09] text-primary">
                   <Plus aria-hidden="true" className="size-[18px]" />
                 </div>
@@ -296,23 +296,23 @@ export function TodoApp() {
                   <p className="mt-0.5 text-[11px] text-slate-400">Запишите то, что важно не забыть</p>
                 </div>
               </div>
-              <form className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5" onSubmit={handleAddTask}>
+              <form className="flex min-w-0 flex-col gap-3 p-3.5 min-[380px]:p-4 sm:flex-row sm:items-center sm:p-5" onSubmit={handleAddTask}>
                 <Input
                   aria-label="Новая задача"
                   autoComplete="off"
-                  className="h-12 flex-1 border-transparent bg-slate-50/80 shadow-none focus:border-primary focus:bg-white"
+                  className="h-11 min-w-0 flex-1 border-transparent bg-slate-50/80 shadow-none focus:border-primary focus:bg-white sm:h-12"
                   maxLength={160}
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder="Например, подготовить презентацию..."
                   ref={inputRef}
                   value={draft}
                 />
-                <Button className="h-12 w-full px-5 sm:w-auto" disabled={!draft.trim()} type="submit">
+                <Button className="h-11 w-full px-4 text-xs min-[380px]:text-sm sm:h-12 sm:px-5" disabled={!draft.trim()} type="submit">
                   <Plus aria-hidden="true" className="size-4" />
                   Добавить задачу
                 </Button>
               </form>
-              <div className="flex items-center gap-2 px-5 pb-4 text-[10px] text-slate-400 sm:px-6">
+              <div className="flex flex-wrap items-center gap-2 px-3.5 pb-4 text-[9px] leading-4 text-slate-400 min-[380px]:px-5 sm:px-6 sm:text-[10px]">
                 <Command aria-hidden="true" className="size-3" />
                 <span>Нажмите Enter, чтобы быстро добавить задачу</span>
               </div>
@@ -320,8 +320,8 @@ export function TodoApp() {
           </section>
 
           <section aria-labelledby="tasks-heading" className="mt-8">
-            <Card className="overflow-hidden border-white shadow-[0_8px_32px_rgba(35,42,75,0.045)]">
-              <div className="flex flex-col gap-4 border-b border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <Card className="min-w-0 overflow-hidden border-white shadow-[0_8px_32px_rgba(35,42,75,0.045)]">
+              <div className="flex min-w-0 flex-col gap-3.5 border-b border-border px-3.5 py-4 min-[380px]:px-5 min-[380px]:py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-[15px] font-bold tracking-tight text-slate-900" id="tasks-heading">Список задач</h2>
@@ -332,7 +332,7 @@ export function TodoApp() {
                   <p className="mt-1 text-[11px] text-slate-400">Держите фокус на том, что действительно важно</p>
                 </div>
 
-                <div aria-label="Фильтр задач" className="flex w-full rounded-xl bg-slate-100/80 p-1 sm:w-auto" role="tablist">
+                <div aria-label="Фильтр задач" className="flex w-full min-w-0 rounded-xl bg-slate-100/80 p-1 sm:w-auto" role="tablist">
                   {(
                     [
                       { id: "all", label: "Все", count: totalCount },
@@ -341,9 +341,10 @@ export function TodoApp() {
                     ] as const
                   ).map((item) => (
                     <button
+                      aria-label={item.label}
                       aria-selected={filter === item.id}
                       className={cn(
-                        "flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-[11px] font-semibold transition-all sm:flex-none",
+                        "flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1.5 text-[10px] font-semibold transition-all min-[380px]:gap-1.5 min-[380px]:px-2.5 sm:min-h-8 sm:flex-none sm:px-3 sm:text-[11px]",
                         filter === item.id
                           ? "bg-white text-primary shadow-sm"
                           : "text-slate-500 hover:text-slate-800",
@@ -353,8 +354,9 @@ export function TodoApp() {
                       role="tab"
                       type="button"
                     >
-                      {item.label}
-                      <span className={cn("text-[10px] tabular-nums", filter === item.id ? "text-primary/70" : "text-slate-400")}>
+                      <span className="sm:hidden">{item.id === "completed" ? "Готово" : item.id === "active" ? "В работе" : "Все"}</span>
+                      <span className="hidden sm:inline">{item.label}</span>
+                      <span className={cn("text-[9px] tabular-nums min-[380px]:text-[10px]", filter === item.id ? "text-primary/70" : "text-slate-400")}>
                         {item.count}
                       </span>
                     </button>
@@ -370,7 +372,7 @@ export function TodoApp() {
               ) : visibleTasks.length > 0 ? (
                 <ul className="divide-y divide-border/80" data-testid="task-list">
                   {visibleTasks.map((task) => (
-                    <li className="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-slate-50/65 sm:gap-4 sm:px-6" key={task.id}>
+                    <li className="group flex min-w-0 items-center gap-2.5 px-3.5 py-3.5 transition-colors hover:bg-slate-50/65 min-[380px]:gap-3 min-[380px]:px-5 min-[380px]:py-4 sm:gap-4 sm:px-6" key={task.id}>
                       <Checkbox
                         checked={task.completed}
                         label={task.completed ? `Вернуть задачу «${task.title}» в активные` : `Отметить задачу «${task.title}» выполненной`}
@@ -379,7 +381,7 @@ export function TodoApp() {
                       <div className="min-w-0 flex-1">
                         <p
                           className={cn(
-                            "break-words text-[13px] font-medium leading-5 transition-colors",
+                            "break-words text-[13px] font-medium leading-5 transition-colors [overflow-wrap:anywhere]",
                             task.completed ? "text-slate-400 line-through decoration-slate-300" : "text-slate-700",
                           )}
                         >
@@ -395,7 +397,7 @@ export function TodoApp() {
                       </div>
                       <Button
                         aria-label={`Удалить задачу: ${task.title}`}
-                        className="size-9 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                        className="size-9 shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                         onClick={() => handleDeleteTask(task.id)}
                         size="icon"
                         variant="ghost"
@@ -409,7 +411,7 @@ export function TodoApp() {
                 <EmptyState filter={filter} onAddTask={() => inputRef.current?.focus()} totalCount={totalCount} />
               )}
 
-              <div className="flex flex-col gap-2 border-t border-border/80 bg-slate-50/45 px-5 py-3.5 text-[10px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex flex-col gap-2 border-t border-border/80 bg-slate-50/45 px-3.5 py-3.5 text-[9px] leading-4 text-slate-400 min-[380px]:px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-[10px]">
                 <span>{activeCount} активных · {completedCount} выполнено</span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
@@ -441,14 +443,14 @@ function StatCard({ label, value, icon, hint }: StatCardProps) {
   const iconClass = icon === "done" ? "bg-emerald-50 text-emerald-600" : icon === "active" ? "bg-amber-50 text-amber-600" : "bg-violet-50 text-primary";
 
   return (
-    <Card className="border-white px-3.5 py-4 shadow-[0_4px_20px_rgba(35,42,75,0.035)] sm:px-5 sm:py-5">
+    <Card className="min-w-0 border-white px-2.5 py-3 shadow-[0_4px_20px_rgba(35,42,75,0.035)] min-[380px]:px-3.5 min-[380px]:py-4 sm:px-5 sm:py-5">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[10px] font-medium leading-4 text-slate-500 sm:text-xs">{label}</p>
-        <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-lg sm:size-8", iconClass)}>
+        <p className="min-w-0 text-[9px] font-medium leading-3.5 text-slate-500 min-[380px]:text-[10px] sm:text-xs">{label}</p>
+        <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-lg max-[359px]:hidden min-[380px]:size-7 sm:size-8", iconClass)}>
           <Icon aria-hidden="true" className="size-4" />
         </span>
       </div>
-      <p className="mt-2 text-[25px] font-bold tracking-[-0.05em] text-slate-900 sm:mt-3 sm:text-[29px]" data-testid={`stat-${icon}`}>
+      <p className="mt-1.5 text-[22px] font-bold tracking-[-0.05em] text-slate-900 min-[380px]:text-[25px] sm:mt-3 sm:text-[29px]" data-testid={`stat-${icon}`}>
         {value}
       </p>
       <p className="mt-0.5 hidden text-[10px] text-slate-400 sm:block">{hint}</p>
