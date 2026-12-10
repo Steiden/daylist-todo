@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js output
+/.next/
+/out/
+/build/
+
+# Tests
+/playwright-report/
+/test-results/
+/blob-report/
+
+# Local environment and editor files
+.env*
+!.env.example
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.tsbuildinfo
